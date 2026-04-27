@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qew Shugars — Developer & Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:       #050d05;
+      --bg2:      #0a150a;
+      --bg3:      #0f1f0f;
+      --green:    #00ff6a;
+      --green-dim:#00c251;
+      --green-glow: rgba(0,255,106,0.18);
+      --text:     #c8ffd8;
+      --muted:    #5a8a6a;
+      --border:   rgba(0,255,106,0.15);
+      --card:     rgba(0,255,106,0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ── scanline overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 999;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.07) 2px,
+        rgba(0,0,0,0.07) 4px
+      );
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      background: rgba(5,13,5,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--green);
+      letter-spacing: 0.12em;
+      text-shadow: 0 0 12px var(--green);
+    }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+      text-shadow: 0 0 8px var(--green);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* animated grid background */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridShift 18s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes gridShift {
+      from { background-position: 0 0; }
+      to   { background-position: 48px 48px; }
+    }
+
+    /* radial glow centre */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,255,106,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--green-dim);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--green);
+      text-shadow: 0 0 40px rgba(0,255,106,0.5), 0 0 80px rgba(0,255,106,0.2);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+      position: relative; z-index: 1;
+    }
+
+    .hero-sub {
+      margin-top: 1.2rem;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s forwards;
+      position: relative; z-index: 1;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+      position: relative; z-index: 1;
+    }
+
+    .btn {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 3px;
+      border: 1px solid var(--green);
+      color: var(--green);
+      background: transparent;
+      transition: background 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--green-glow);
+      box-shadow: 0 0 18px rgba(0,255,106,0.3);
+    }
+
+    .btn.filled {
+      background: var(--green);
+      color: #040d04;
+      font-weight: 700;
+    }
+
+    .btn.filled:hover {
+      background: #00e85e;
+      box-shadow: 0 0 24px rgba(0,255,106,0.5);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--green-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .section-title span { color: var(--green); }
+
+    .section-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--green), transparent);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      line-height: 1.85;
+      color: var(--text);
+      font-size: 1.05rem;
+      opacity: 0.85;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text p strong {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--green-dim);
+      box-shadow: 0 0 16px var(--green-glow);
+    }
+
+    .stat-card .stat-num {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.8rem;
+      color: var(--green);
+      text-shadow: 0 0 10px rgba(0,255,106,0.4);
+      line-height: 1;
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-top: 0.3rem;
+    }
+
+    /* ── GOALS ── */
+    #goals { background: var(--bg2); border-radius: 12px; padding: 4rem 2.5rem; }
+
+    .goals-list {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+
+    .goal-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .goal-item:hover { box-shadow: 0 0 20px var(--green-glow); }
+
+    .goal-icon {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1rem;
+      color: var(--green);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .goal-text { font-size: 1rem; line-height: 1.6; opacity: 0.85; }
+
+    /* ── INTERESTS ── */
+    #interests .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .interest-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .interest-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      transform: scaleX(0);
+      transition: transform 0.35s;
+    }
+
+    .interest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,255,106,0.12);
+      border-color: var(--green-dim);
+    }
+
+    .interest-card:hover::before { transform: scaleX(1); }
+
+    .interest-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .interest-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+    }
+
+    .interest-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    footer span { color: var(--green); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      #about .about-grid { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      nav { padding: 0 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">QEW.DEV</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#interests">Interests</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-tag">// Software Developer &amp; Game Programmer</p>
+    <h1 class="hero-name">Qew Shugars</h1>
+    <p class="hero-sub">Creating & Inspiring Through Technology</p>
+    <div class="hero-cta">
+      <a href="#about" class="btn filled">Learn More</a>
+      <a href="#interests" class="btn">My Interests</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="reveal">
+      <p class="section-label">// 01 — Profile</p>
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>
+          My name is <strong>Qew</strong> and I love to create and inspire with my technology.
+          I am a senior in college pursuing my passion at the intersection of code and creativity.
+        </p>
+        <p>
+          I plan on finding roles in <strong>software development</strong> or <strong>data analytics</strong>,
+          with a long-term goal of breaking into <strong>game programming</strong> or <strong>game design</strong> —
+          where I can blend technical skill with imaginative world-building.
+        </p>
+        <p>
+          Whether I'm architecting systems or crafting gameplay experiences, I bring curiosity,
+          drive, and a deep love for understanding how things work under the hood.
+        </p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num">Senior</div>
+          <div class="stat-label">Year in College</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Focus Tracks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Lines to Write</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Dream: Game Dev</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section id="goals" style="max-width:1100px;margin:0 auto;padding:6rem 2rem;">
+    <div class="reveal">
+      <p class="section-label">// 02 — Roadmap</p>
+      <h2 class="section-title">My <span>Goals</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="goals-list reveal">
+      <div class="goal-item">
+        <div class="goal-icon">&gt;_</div>
+        <div class="goal-text">Graduate with a strong foundation in <strong style="color:var(--green)">software development</strong> and land my first professional role in tech.</div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-icon">&gt;_</div>
+        <div class="goal-text">Break into the <strong style="color:var(--green)">game programming or game design</strong> industry and contribute to building interactive experiences that inspire players.</div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-icon">&gt;_</div>
+        <div class="goal-text">Deepen my skills in <strong style="color:var(--green)">data analytics</strong> to build smarter, data-driven applications and pipelines.</div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-icon">&gt;_</div>
+        <div class="goal-text">Continuously grow as a developer — understanding every program I create from the ground up, inside and out.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests">
+    <div class="reveal">
+      <p class="section-label">// 03 — Passions</p>
+      <h2 class="section-title">Interests & <span>Hobbies</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="interests-grid reveal">
+      <div class="interest-card">
+        <span class="interest-icon">🎮</span>
+        <div class="interest-name">Video Games</div>
+        <div class="interest-desc">Exploring virtual worlds, mastering mechanics, and drawing inspiration for future projects I plan to build.</div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">💻</span>
+        <div class="interest-name">Programming</div>
+        <div class="interest-desc">Writing code that does exactly what I intend — and understanding every line of it deeply.</div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">🎯</span>
+        <div class="interest-name">Game Design</div>
+        <div class="interest-desc">Thinking through systems, levels, and player experiences that challenge and delight.</div>
+      </div>
+      <div class="interest-card">
+        <span class="interest-icon">😄</span>
+        <div class="interest-name">Friends & Laughter</div>
+        <div class="interest-desc">Sharing good times, good laughs, and great conversations with the people who matter most.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 <span>Qew Shugars</span> — Built with passion &amp; purpose</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Glitch blink on nav logo
+    const logo = document.querySelector('.nav-logo');
+    setInterval(() => {
+      logo.style.opacity = '0.5';
+      setTimeout(() => logo.style.opacity = '1', 60);
+    }, 4000);
+  </script>
+
+</body>
+</html>
